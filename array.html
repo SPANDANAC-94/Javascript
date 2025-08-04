@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POC OF ARRAY</title>
+</head>
+<body>
+    <p id="array1"></p>
+    <p id="array2"></p>
+    <script>
+        const array1=["spandana","meghana","chandana"]
+        document.getElementById("array1").innerHTML=array1;
+        const array2=[]
+        array2[0]="spandana"
+        array2[1]="sahana"
+        array2[2]="sanju"
+        document.getElementById("array2").innerHTML=array2;
+        let array3=[2,4,6,8,10]
+        let sum=0;
+        console.log("array elements")
+        for(let i=0;i<5;i++)
+    {                            
+        console.log(array3[i]);
+        sum+=array3[i];
+    }
+    console.log("sum:"+sum);
+    var b=[2,6,9,3];
+    console.log("array elements");
+    for(var i=0;i<4;i++)
+    {
+        console.log(b[i]);
+    }
+    large1=b[0];
+    large2=b[1];
+    for(var i=0;i<4;i++)
+    {
+
+        if(large1<b[i])
+            {
+                large2=large1;
+                large1=b[i];
+
+            }
+        else if(large2<b[i]&&b[i]!=large1){
+            large2=a[i];
+        }
+        
+    }
+    console.log("first largest:"+large1);
+    console.log("second largest:"+large2);
+    //array length//
+    const cars = ["BMW", "enovaCrasta", "Fortuner", "Thar"];
+    console.log(cars.length);
+    //array string//
+    const fruits = ["Banana", "Orange", "Apple", "Mango"];
+    console.log( fruits.toString()); 
+     //indexed element// 
+    const names = ["spandu", "sahana", "sanju", "siddu"];
+    console.log(names.at(2));
+    //pop//
+    let sports=["hockey","batminton","cricket","khokho"];
+    console.log(sports.pop());  
+    //push//
+    var Books=["dictionary","textbook","labbook"]
+    Books.push("wildbook")
+    //sorting//
+    var c=[4,2,5,1,6];
+    console.log("array elements")
+    for(var i=0;i<5;i++)
+    {
+        console.log(c[i])
+    }
+   
+    for(var i=0;i<5;i++)
+    {
+       for(var j=0;j<5;j++)
+       {
+        if(c[j]>c[j+1])
+            {
+                var temp=c[j];
+                c[j]=c[j+1];
+                c[j+1]=temp;
+            }
+       }
+     
+    }
+    console.log("array after sorting")
+    for(var i=0;i<5;i++)
+    {
+        console.log(c[i]);
+    }
+    //searching//
+    let a=[10,20,30,40,50];
+    let target=40;
+    let found=-1;
+    for(let i=0;i<a.length;i++)
+    {
+        if(a[i]===target)
+    {
+        found=i;
+        break;
+    }
+    }
+
+    if(found!==-1)//linear search
+    {
+        console.log(`Element ${target} found at index: ${found}`);
+    }
+    else{
+        console.log(`Element ${target} not found in the array.`);
+
+    }
+    
+    console.log("this is output statements")
+    alert("this message fro alert")
+    document.write("this line wrritten in documnet()")
+    
+    
+    
+
+</script>
+    
+</body>
+</html>

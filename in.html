@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Validation</title>
+</head>
+<body>
+
+<form onsubmit="return validateForm()">
+    <table border="2">
+        <tr>
+            <td>Name</td>
+            <td><input type="text" id="txtname"></td>
+        </tr>
+        <tr>
+            <td>Age</td>
+            <td><input type="text" id="txtAge"></td>
+        </tr>
+        <tr>
+            <td>Address</td>
+            <td><textarea id="txtAddress"></textarea></td>
+        </tr>
+        <tr>
+            <td>Gender</td>
+            <td>
+                <input type="radio" name="gender" value="Male"> Male
+                <input type="radio" name="gender" value="Female"> Female
+            </td>
+        </tr>
+        <tr>
+            <td>State</td>
+            <td>
+                <select id="ddlStates">
+                    <option value="0">Select State</option>
+                    <option value="1">Karnataka</option>
+                    <option value="2">Tamil Nadu</option>
+                    <option value="7">Andhra Pradesh</option>
+                </select>
+            </td>
+        </tr>
+        <tr>
+            <td>Aadhar Available</td>
+            <td><input type="checkbox" id="chkAadhar"></td>
+        </tr>
+        <tr>
+            <td colspan="2">
+                <button type="submit">Submit</button>
+                <button type="button"onclick="clearForm() ">Clear</button>
+            </td>
+        </tr>
+    </table>
+</form>
+
+<script>
+    function validateForm() {
+        var txtname = document.getElementById("txtname").value.trim();
+        var txtAge = document.getElementById("txtAge").value.trim();
+        var txtAddress = document.getElementById("txtAddress").value.trim();
+        var gender = document.getElementsByName("gender");
+        var ddlStates = document.getElementById("ddlStates").value;
+        var genSelected = false;
+
+        if (txtname === "") {
+            alert("Enter the name");
+            return false;
+        }
+        if (txtAge === "" || isNaN(txtAge) || parseInt(txtAge) <= 0) {
+            alert("Enter a valid age");
+            return false;
+        }
+        if (txtAddress === "") {
+            alert("Enter the address");
+            return false;
+        }
+        for (var i = 0; i < gender.length; i++) {
+            if (gender[i].checked) {
+                genSelected = true;
+                break;
+            }
+        }
+        if (!genSelected) {
+            alert("Please select gender");
+            return false;
+        }
+
+        if (ddlStates == "0") {
+            alert("Please select a state");
+            return false;
+        }
+
+        alert("Form submitted successfully!");
+        return true;
+    
+    }
+    function clearForm() {
+        document.getElementById("txtname").value = "";
+        document.getElementById("txtAge").value = "";
+        document.getElementById("txtAddress").value = "";
+        document.getElementById("ddlStates").value = "0";
+
+        var gender = document.getElementsByName("gender");
+        for (var i = 0; i < gender.length; i++) {
+            gender[i].checked = false;
+        }
+
+        document.getElementById("chkAadhar").checked = false;
+    }
+</script>
+
+</body>
+</html>

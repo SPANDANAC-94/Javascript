@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+   <script>
+        str="spandana"
+        let value="18"
+        console.log("my name is "+str+"I am "+value+"years old");
+    </script>
+    <script>
+        function isAdult(age)
+        {
+         if(age>=0&&age<18)
+        {
+             console.log("minor ")
+        }
+        else if(age>18&& age>=24)
+        {
+            console.log("major")
+        }
+        else {
+            console.log("invalid age")
+
+        }
+       
+       
+    }
+     isAdult(95)
+    </script>
+    <script>
+
+       var num=[];
+       for(let i=1;i<=20;i++)
+       {
+           if(i%2==0)
+           {
+              num.push(i);
+           }
+           
+       }
+       console.log(num)
+       
+
+    </script>
+    <script>
+        const fruits=["apple","orange","banana","papaya","grapes"]
+        function addFruit(addingFruit)
+        {
+            var LowrF=addingFruit.toLowerCase()
+           var ifExits= fruits.some(e=>e.toLowerCase()==LowrF);
+        if(ifExits)
+        {
+            fruits.push(addingFruit)
+        }
+        return fruits
+    }
+        console.log(addFruit("banana"))
+    </script>
+
+    <script>
+        var Book={
+            title:"kannuru hegdate",
+            author:"kuvempu",
+            year:"1994"
+        }
+        function BookInfo(Book)
+        {
+            return `${Book.title} by ${Book.author}, published in ${Book.year}`;
+        }
+        console.log(BookInfo(Book));
+    </script>
+    <script>
+        function reverseString(name)
+        {
+           var name=prompt("Enter the name")
+           let reversed=name.split('').reverse('').join('')
+           console.log(reversed)
+
+        }
+        reverseString()
+    </script>
+   <script>
+    function counter()
+    {
+        var count=0;
+       return function()
+       {
+        return count++;
+       };
+    }
+    var  c1=counter();
+    var c2=counter();
+    console.log(c1());
+    console.log(c1());
+    console.log(c2());
+    console.log(c2());
+    
+   </script>
+   <button id="mybutton" onClick="ClickedEvent()">click</button>
+  
+   <script>
+    const ele=document.getElementById("mybutton")
+    ele.addEventListener('click',()=>
+{
+    loadText(ele)
+})
+function loadText(img)
+{
+    img.innerHTML="spandana"
+
+}
+     
+   </script>
+  <script>
+    function divideNumbers()
+    { 
+        const a=prompt("Enter the value of a")
+        const b=prompt("Enter the value of b")
+        try{
+            var  div=a/b
+            console.log("result",div)
+        }
+        catch
+        {
+            console.log("something went wrong")
+        }
+
+      
+    }
+    divideNumbers()
+   </script>
+</body>
+</html>
